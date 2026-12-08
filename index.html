@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$PEPSTACIO</title>
+<meta name="claude:search" content="Landing page for the $PEPSTACIO memecoin in a black-and-white comic style with yellow accents and a green frog coin mascot. Visitors read about the token, copy its contract address, follow on X and find how to buy.">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--yellow:#7ed957;--yellow-d:#2f7d3a;--ink:#111;--paper:#f2f8ef;--white:#fff;--green:#3f9450}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+  a{color:inherit}
+  .halftone{background:radial-gradient(1.5px 1.5px at 24px 34px,#ffffffaa,#0000),radial-gradient(1px 1px at 96px 150px,#ffffff88,#0000),radial-gradient(1.6px 1.6px at 170px 66px,#d4ffc2aa,#0000),radial-gradient(1px 1px at 250px 210px,#ffffff77,#0000),radial-gradient(ellipse at 15% 0%,#2f7d3a66,#0000 55%),radial-gradient(ellipse at 90% 100%,#7ed95733,#0000 50%),linear-gradient(180deg,#0b1a0e,#07120a);background-size:290px 270px,290px 270px,290px 270px,290px 270px,auto,auto,auto}
+  .halftone::after{content:"";position:absolute;inset:0;pointer-events:none}
+  nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 24px;background:var(--white);border-bottom:4px solid var(--ink)}
+  .brand{font-family:"Bangers",cursive;font-size:30px;letter-spacing:1px}
+  nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav a{text-decoration:none;font-weight:800}
+  nav a:hover{color:var(--yellow-d)}
+  .btn{display:inline-block;padding:12px 22px;background:var(--yellow);border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);font-weight:900;text-decoration:none;cursor:pointer;font-size:16px;color:var(--ink);font-family:inherit}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .btn.ghost{background:var(--white)}
+  .hero{position:relative;overflow:hidden;color:var(--white);background:
+    radial-gradient(ellipse at 80% 50%, #7ed95748 0%, #0000 55%),
+    radial-gradient(ellipse at 8% 0%, #2f7d3a66 0%, #0000 50%),
+    linear-gradient(160deg,#0b1a0e,#050a06 60%,#0a1f0e);
+    padding:70px 24px 90px;border-bottom:4px solid var(--ink)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#fff 0 2px,transparent 2.6px);background-size:10px 10px;opacity:.28;-webkit-mask-image:linear-gradient(90deg,#000 15%,transparent 70%);mask-image:linear-gradient(90deg,#000 15%,transparent 70%);pointer-events:none}
+  .hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-38%;height:90%;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#7ed95755 0%,#2f7d3a33 40%,#0000 70%);filter:blur(24px);pointer-events:none;transform:rotate(-6deg)}
+  .hero-inner{position:relative;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+  h1.title{font-family:"Bangers",cursive;font-size:clamp(64px,10vw,130px);line-height:.9;margin:0;color:var(--yellow);text-shadow:6px 6px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink)}
+  .tag{font-size:22px;font-weight:800;margin:20px 0 28px;max-width:520px;line-height:1.4}
+  .copybox{display:flex;align-items:center;gap:10px;background:var(--white);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:8px 8px 8px 16px;max-width:600px;box-shadow:5px 5px 0 var(--yellow)}
+  .copybox code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:700}
+  .copybox button{font:inherit;font-weight:900}
+  .social{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+  .social a{width:48px;height:48px;display:grid;place-items:center;background:var(--white);color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);text-decoration:none;font-weight:900;font-size:13px}
+  .social a:hover{background:var(--yellow)}
+  .coin{width:min(420px,90%);aspect-ratio:1;justify-self:center;border-radius:50%;position:relative;transform-style:preserve-3d;transform:perspective(800px) rotate(-4deg) rotateY(0deg);transition:transform .8s cubic-bezier(.22,.61,.36,1);background:var(--green)}
+  .coin img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;transform:translateZ(2px)}
+  .coin::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,#fff7 0%,#fff0 34%,#0000 62%,#0004 100%);pointer-events:none;transform:translateZ(3px)}
+  .coin img.back{position:absolute;left:0;top:0;transform:rotateY(180deg) translateZ(18px)}
+  /* Stacked edge layers give the coin real thickness when it turns edge-on. */
+  .coin .layer{position:absolute;inset:0;border-radius:50%;background:linear-gradient(90deg,#2f7d3a,#7ed957 50%,#2f7d3a);border:2px solid #111}
+  .band{background:var(--yellow);color:var(--ink);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);white-space:nowrap;overflow:hidden;font-family:"Bangers",cursive;font-size:34px;padding:10px 0;letter-spacing:2px}
+  .band{overflow:hidden}
+  .band .track{display:inline-flex;width:max-content;animation:marquee 18s linear infinite}
+  .band .track span{display:inline-block;padding-right:20px}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  section{padding:70px 24px}
+  .wrap{max-width:1000px;margin:0 auto}
+  h2{font-family:"Bangers",cursive;font-size:56px;margin:0 0 20px;letter-spacing:1px}
+  .panel{background:var(--yellow);border:4px solid var(--ink);border-radius:22px;padding:36px;box-shadow:8px 8px 0 var(--ink);position:relative;overflow:hidden}
+  .panel p{font-size:18px;line-height:1.6;margin:0 0 16px;max-width:680px}
+  .steps{position:relative;margin-top:24px;max-width:900px}
+  .steps::before{content:"";position:absolute;left:34px;top:40px;bottom:30px;width:4px;background:var(--ink);transform-origin:top;transform:scaleY(0);transition:transform 1.2s ease}
+  .steps.in::before{transform:scaleY(1)}
+  .step{position:relative;display:grid;grid-template-columns:92px 1fr;align-items:start;padding:0 0 30px}
+  .step .n{width:72px;height:72px;border-radius:50%;background:var(--yellow);border:4px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:"Bangers",cursive;font-size:42px;line-height:1;position:relative;z-index:1;box-shadow:3px 3px 0 var(--ink);grid-row:1/5}
+  .step>*:not(.n){grid-column:2}
+  .step small{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-top:2px}
+  .step h3{margin:2px 0 8px;font-family:"Bangers",cursive;font-weight:400;font-size:clamp(38px,6vw,60px);letter-spacing:1px;line-height:1}
+  .step p{margin:0 0 22px;line-height:1.55;font-weight:700;max-width:640px}
+  .step ul{margin:0 0 22px;padding-left:20px;line-height:1.6;font-weight:700;max-width:640px}
+  .step .rule{height:4px;background:var(--ink);max-width:780px}
+  .dark{background:#111;color:var(--white)}
+  .dark h2{color:var(--yellow)}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .stat{border:3px solid var(--yellow);border-radius:16px;padding:22px;text-align:center}
+  .stat b{display:block;font-family:"Bangers",cursive;font-size:40px;color:var(--yellow);letter-spacing:1px}
+  .stat span{font-weight:700;opacity:.85}
+  footer{padding:40px 24px;text-align:center;border-top:4px solid var(--ink);background:var(--white)}
+  footer p{max-width:720px;margin:12px auto 0;font-size:14px;line-height:1.5;opacity:.8}
+  .placeholder{color:#8a6d00;font-weight:800}
+  @media (max-width:800px){
+    .hero-inner{grid-template-columns:1fr;text-align:center}
+    .tag{margin-left:auto;margin-right:auto}
+    .copybox{margin:0 auto}
+    .social{justify-content:center}
+    .stats{grid-template-columns:1fr}
+    .step{grid-template-columns:64px 1fr}
+    .step .n{width:54px;height:54px;font-size:32px}
+    .steps::before{left:25px;top:30px}
+    nav ul{display:none}
+  }
+  .gallery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+  .gallery figure{margin:0;background:var(--white);border:4px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+  .gallery img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+  .gallery figcaption{padding:12px 14px;font-family:"Bangers",cursive;font-size:24px;letter-spacing:1px;text-align:center;border-top:4px solid var(--ink);background:var(--yellow)}
+  .gallery figure{grid-column:span 2}
+  .gallery figure.wide{grid-column:span 4}
+  .gallery figure.half{grid-column:span 3}
+  .gallery figure.wide img{aspect-ratio:16/10}
+  .gallery .tile{grid-column:span 2;background:#07120a;color:#fff;border:4px solid var(--yellow);border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;box-shadow:6px 6px 0 #000}
+  .gallery .tile h3{font-family:"Bangers",cursive;font-weight:400;font-size:clamp(30px,3.6vw,46px);letter-spacing:1px;margin:0;color:var(--yellow);line-height:1}
+  .gallery .tile p{margin:4px 0 14px;font-weight:700;line-height:1.5;max-width:460px}
+  .gallery .tile .eyebrow{color:var(--yellow)}
+  @media (max-width:800px){.gallery{grid-template-columns:1fr 1fr}.gallery figure,.gallery figure.half{grid-column:span 1}.gallery figure.wide{grid-column:span 2}.gallery .tile{grid-column:span 2}.gallery figure:last-of-type{grid-column:span 2}}
+  /* Ideas: ID card, Meme TV, chart mood, FAQ, contract */
+  nav a b{font-family:"Bangers",cursive;color:var(--yellow-d);margin-right:4px;font-weight:400;letter-spacing:1px}
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+  .lede{font-family:"Bangers",cursive;font-weight:400;font-size:clamp(30px,4vw,44px);letter-spacing:1px;margin:0 0 12px;line-height:1}
+  .traits{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+  .traits li{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px 14px;box-shadow:3px 3px 0 var(--ink)}
+  .traits b{display:block;font-family:"Bangers",cursive;font-weight:400;font-size:22px;letter-spacing:1px}
+  .traits span{font-size:15px;line-height:1.4}
+  .idcard{background:var(--white);border:4px solid var(--ink);border-radius:16px;padding:14px;box-shadow:6px 6px 0 var(--ink);transform:rotate(2deg);transition:transform .3s ease}
+  .idcard:hover{transform:rotate(0deg) scale(1.02)}
+  .idhead{display:flex;justify-content:space-between;font-family:"Bangers",cursive;letter-spacing:1px;font-size:20px;border-bottom:3px dashed var(--ink);padding-bottom:8px;margin-bottom:10px}
+  .idcard img{width:100%;aspect-ratio:1;object-fit:cover;border:3px solid var(--ink);border-radius:10px;display:block}
+  .idstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+  .idstats div{background:#f2f8ef;border:2px solid var(--ink);border-radius:8px;padding:6px 8px}
+  .idstats dt{font-size:11px;font-weight:800;text-transform:uppercase;opacity:.7}
+  .idstats dd{margin:0;font-weight:900}
+  .idstatus{margin-top:10px;text-align:center;font-family:"Bangers",cursive;letter-spacing:1px;font-size:18px;background:var(--yellow);border:3px solid var(--ink);border-radius:8px;padding:4px}
+  .tv{max-width:700px;margin:0 auto;background:#1c1c1c;border:6px solid var(--ink);border-radius:28px;padding:18px;box-shadow:8px 8px 0 var(--ink)}
+  .screen{position:relative;aspect-ratio:4/3;background:#06110a;border-radius:18px;overflow:hidden;border:4px solid #000}
+  .screen img{width:100%;height:100%;object-fit:contain;display:block}
+  .screen img.flick{animation:flick .35s ease-out}
+  @keyframes flick{0%{filter:brightness(2.2) contrast(2);opacity:.3;transform:translateX(-6px)}50%{filter:brightness(.6);transform:translateX(5px)}100%{filter:none;opacity:1;transform:none}}
+  .scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#0005 3px),radial-gradient(ellipse at center,#0000 60%,#000a 100%)}
+  .chan{position:absolute;top:12px;left:14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:#7ed957;text-shadow:0 0 6px #7ed957;letter-spacing:2px}
+  .tvcap{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;text-align:center;font-family:"Bangers",cursive;font-size:26px;letter-spacing:1px;color:#fff;background:linear-gradient(#0000,#000c)}
+  .tvbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;color:#7ed957;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
+  .tvbar .btn{padding:8px 16px;font-size:14px;white-space:nowrap}
+  .subhead{font-family:"Bangers",cursive;font-size:38px;margin:56px 0 18px;letter-spacing:1px;text-align:center}
+  .moods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .mood{background:var(--white);border:4px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);transition:transform .2s ease}
+  .mood:hover{transform:translateY(-6px) rotate(-1deg)}
+  .mood img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-bottom:4px solid var(--ink)}
+  .mood div{padding:14px 16px 16px}
+  .mood b{font-family:"Bangers",cursive;font-size:26px;letter-spacing:1px;margin-right:8px}
+  .mood p{margin:8px 0 0;line-height:1.5}
+  .tagpill{display:inline-block;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:1px 10px;font-weight:900;font-size:13px}
+  .note{text-align:center;opacity:.75;font-size:14px;margin-top:16px}
+  details{background:var(--white);border:4px solid var(--ink);border-radius:14px;margin:14px 0;box-shadow:5px 5px 0 var(--ink)}
+  summary{padding:16px 18px;font-weight:900;font-size:18px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:"Bangers",cursive;font-size:30px;color:var(--yellow-d)}
+  details[open] summary::after{content:"\2013"}
+  details p{margin:0;padding:0 18px 18px;line-height:1.6}
+  .contract{background:var(--paper);text-align:center;padding:50px 24px}
+  .contract h2{margin-bottom:18px}
+  .contract .copybox{max-width:520px}
+  @media (max-width:800px){.about-grid{grid-template-columns:1fr}.moods{grid-template-columns:1fr}.idcard{transform:none}.tv{padding:12px;border-radius:22px}.screen{aspect-ratio:1/1}.tvcap{font-size:22px}.tvbar span{display:none}.tvbar{justify-content:space-between}.mood img{aspect-ratio:4/3}.idhead{font-size:17px;gap:8px}}
+  /* Ideas round 2: eyebrows, big uppercase headings, photo strip, full-width CTA, floating buy */
+  h2{text-transform:uppercase;font-size:clamp(46px,8vw,92px);line-height:.95;margin:0 0 26px}
+  h2 em{font-style:italic;color:var(--yellow-d)}
+  .halftone h2 em,.dark h2 em{color:#fff}
+  .eyebrow{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:13px;letter-spacing:3px;text-transform:uppercase;margin:0 0 10px;display:flex;align-items:center;gap:12px}
+  .eyebrow::after{content:"";height:3px;width:70px;background:currentColor;opacity:.5}
+  .halftone .eyebrow,.dark .eyebrow{color:var(--yellow)}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+  .chip{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;border:2px solid var(--yellow);color:var(--yellow);border-radius:999px;padding:4px 12px;background:#0006}
+  .chip.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yellow);margin-right:8px;animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:.15}}
+  .photostrip{background:#07120a;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);overflow:hidden;padding:18px 0}
+  .photostrip .track{display:flex;gap:18px;width:max-content;animation:marquee 40s linear infinite}
+  .photostrip img{height:150px;width:150px;object-fit:cover;border:4px solid var(--yellow);border-radius:16px;flex:0 0 auto;transition:transform .25s ease}
+  .photostrip img:nth-child(odd){transform:rotate(-3deg)}
+  .photostrip img:nth-child(even){transform:rotate(3deg)}
+  .photostrip:hover .track{animation-play-state:paused}
+  .bigcta{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;max-width:900px;margin-top:10px;padding:22px 24px;background:var(--yellow);color:var(--ink);border:4px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--ink);font-family:"Bangers",cursive;font-size:clamp(28px,5vw,48px);letter-spacing:2px;text-decoration:none;text-transform:uppercase;transition:transform .15s ease,box-shadow .15s ease}
+  .bigcta:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--ink)}
+  .bigcta:active{transform:translate(4px,4px);box-shadow:3px 3px 0 var(--ink)}
+  .socials-out{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+  .socials-out a{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border:4px solid var(--ink);border-radius:14px;background:transparent;color:var(--ink);font-family:"Bangers",cursive;font-size:30px;letter-spacing:2px;text-decoration:none;transition:background .15s ease,transform .15s ease}
+  .socials-out a:hover{background:var(--ink);color:var(--yellow);transform:translateY(-3px)}
+  .floatbuy{position:fixed;right:18px;bottom:18px;z-index:60;padding:14px 22px;background:var(--yellow);color:var(--ink);border:4px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink);font-family:"Bangers",cursive;font-size:22px;letter-spacing:1.5px;text-decoration:none;opacity:0;transform:translateY(30px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+  .floatbuy.show{opacity:1;transform:none;pointer-events:auto}
+  @media (max-width:800px){.photostrip img{height:110px;width:110px}.floatbuy{font-size:18px;padding:10px 16px}}
+  /* Night swamp scene */
+  .scene{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .stars{position:absolute;inset:0;width:100%;height:100%}
+  .stars circle{fill:#eaffd6;animation:twinkle 4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
+  .moon{position:absolute;top:8px;right:3%;width:min(120px,28vw);filter:drop-shadow(0 0 22px #b9ff9acc) drop-shadow(0 0 70px #7ed957aa);animation:moonfloat 9s ease-in-out infinite alternate}
+  @keyframes moonfloat{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(12px) rotate(-3deg)}}
+  .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:260px}
+  .mist{position:absolute;left:-20%;width:140%;height:150px;bottom:60px;background:radial-gradient(ellipse at 50% 50%,#a8ffb833,#0000 68%);filter:blur(14px)}
+  .mist.m1{animation:mistA 16s ease-in-out infinite alternate}
+  .mist.m2{bottom:20px;height:120px;opacity:.8;animation:mistA 22s ease-in-out infinite alternate-reverse}
+  @keyframes mistA{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+  .flies{position:absolute;inset:0}
+  .fly{position:absolute;width:7px;height:7px;border-radius:50%;background:#e6ff9a;box-shadow:0 0 10px 4px #c8ff6acc;animation:flyDrift 9s ease-in-out infinite alternate,flyBlink 2.4s ease-in-out infinite}
+  @keyframes flyDrift{0%{transform:translate(0,0)}50%{transform:translate(26px,-34px)}100%{transform:translate(-18px,-12px)}}
+  @keyframes flyBlink{0%,100%{opacity:.1}50%{opacity:1}}
+  .reeds{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:230px;pointer-events:none;z-index:2}
+  .reeds .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+  .reeds .sway.b{animation-duration:8s;animation-delay:-3s}
+  @keyframes sway{from{transform:skewX(-1.6deg)}to{transform:skewX(1.6deg)}}
+  .hero-inner{z-index:1}
+  @media (max-width:800px){.hero{padding-left:16px;padding-right:16px}.hero-inner{grid-template-columns:minmax(0,1fr)}h1.title{font-size:clamp(44px,13vw,120px)}.moon{top:6px;right:4%;width:70px;opacity:.9}.reeds{height:150px}.hills{height:180px}}
+  /* Night theme for formerly light sections */
+  .halftone.alt{background-image:radial-gradient(1.5px 1.5px at 24px 34px,#ffffffaa,#0000),radial-gradient(1px 1px at 96px 150px,#ffffff88,#0000),radial-gradient(1.6px 1.6px at 170px 66px,#d4ffc2aa,#0000),radial-gradient(1px 1px at 250px 210px,#ffffff77,#0000),radial-gradient(ellipse at 85% 0%,#2f7d3a66,#0000 55%),radial-gradient(ellipse at 10% 100%,#7ed95733,#0000 50%),linear-gradient(180deg,#081a0d,#0a2210)}
+  .contract.halftone{background-color:transparent}
+  .night{color:#fff;position:relative}
+  .night .steps::before{background:var(--yellow)}
+  .night .step .n{border-color:#000;box-shadow:3px 3px 0 #000a}
+  .night .step small{color:var(--yellow)}
+  .night .step h3{color:#fff}
+  .night .step p,.night .step ul{color:#e8f5e2}
+  .night .step .rule{background:var(--yellow-d)}
+  .night .bigcta{box-shadow:7px 7px 0 var(--yellow-d)}
+  .night .bigcta:hover{box-shadow:10px 10px 0 var(--yellow-d)}
+  .night .bigcta:active{box-shadow:3px 3px 0 var(--yellow-d)}
+  .night .note{color:#d9efd0;opacity:.85}
+  .night .tv{border-color:var(--yellow-d);box-shadow:8px 8px 0 #000a}
+  .night .subhead{color:var(--yellow);text-shadow:3px 3px 0 #000}
+  .night .mood,.night details{box-shadow:6px 6px 0 var(--yellow-d)}
+  .night details{border-color:#000}
+  .night .mood,.night details{color:var(--ink)}
+  .night .copybox{box-shadow:5px 5px 0 var(--yellow-d)!important}
+  .night .btn{color:var(--ink)}
+  /* Wavy dividers */
+  .wave{display:block;width:100%;height:64px;margin-top:-1px;background:transparent}
+  /* Roadmap */
+  .phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 26px}
+  .phase{position:relative}
+  .num{width:72px;height:72px;border-radius:50%;background:var(--yellow);border:4px solid var(--ink);display:grid;place-items:center;font-family:"Bangers",cursive;font-size:30px;margin:0 0 -18px 18px;position:relative;z-index:1;box-shadow:4px 4px 0 var(--ink)}
+  .card{background:var(--white);border:4px solid var(--ink);border-radius:18px;padding:26px 24px 22px;box-shadow:6px 6px 0 var(--ink)}
+  .card h3{margin:0 0 8px;font-size:24px}
+  .card ul{margin:0;padding-left:20px;line-height:1.6}
+  @media (max-width:800px){.phases{grid-template-columns:1fr}}
+  /* Motion */
+  @keyframes drift{from{transform:rotate(-6deg) translateX(-4%)}to{transform:rotate(-3deg) translateX(4%)}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  @keyframes glowpulse{0%,100%{filter:drop-shadow(0 0 16px #7ed95766)}50%{filter:drop-shadow(0 0 44px #7ed957cc)}}
+  .hero::after{animation:drift 10s ease-in-out infinite alternate}
+  .coin-float{width:min(420px,90%);justify-self:center;animation:floaty 5s ease-in-out infinite,glowpulse 3s ease-in-out infinite}
+  .coin{width:100%}
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .step .n{transition:transform .25s ease}
+  .step:hover .n{transform:scale(1.1) rotate(-6deg)}
+  .stat{transition:transform .2s ease,background .2s ease}
+  .stat:hover{transform:scale(1.04);background:#7ed95722}
+  .social a{transition:transform .15s ease,background .15s ease}
+  .social a:hover{transform:translateY(-4px) rotate(-4deg)}
+  /* More motion */
+  @keyframes pop{0%{transform:scale(.6) rotate(-6deg);opacity:0}60%{transform:scale(1.08) rotate(2deg);opacity:1}100%{transform:none;opacity:1}}
+  @keyframes fadeup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.85}100%{transform:translateY(-110vh) scale(1.1);opacity:0}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes march{to{stroke-dashoffset:-30}}
+  @keyframes shine{to{left:130%}}
+  @keyframes pulse{0%,100%{transform:none}50%{transform:scale(1.07)}}
+  @keyframes marqueeRev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+  .hero h1.title{animation:pop .9s ease-out both}
+  .hero .tag{animation:fadeup .8s .25s both}
+  .hero .copybox{animation:fadeup .8s .4s both}
+  .hero .social{animation:fadeup .8s .55s both}
+  .sparks{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .spark{position:absolute;bottom:-20px;border-radius:50%;background:radial-gradient(circle,#c9ffb0,#7ed957 60%,#0000 70%);animation:rise linear infinite}
+  .cursor-glow{position:absolute;left:50%;top:40%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,#7ed95744,#0000 65%);pointer-events:none;transition:left .25s ease-out,top .25s ease-out}
+  .btn{position:relative;overflow:hidden}
+  .btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:skewX(-20deg);pointer-events:none}
+  .btn:hover::after{animation:shine .7s}
+  nav .btn{animation:pulse 2.4s ease-in-out infinite}
+  nav .btn:hover{animation:none}
+  .wave path{stroke-dasharray:18 12;animation:march 1.2s linear infinite}
+  .num{animation:bob 3s ease-in-out infinite}
+  .phase:nth-child(2) .num{animation-delay:.4s}
+  .phase:nth-child(3) .num{animation-delay:.8s}
+  .phase:nth-child(4) .num{animation-delay:1.2s}
+  .gallery figure{opacity:0;transform:translateY(40px) scale(.95);transition:opacity .6s ease,transform .5s ease,box-shadow .3s ease}
+  .gallery figure.in{opacity:1;transform:none}
+  .gallery figure.in:hover{transform:translateY(-8px) rotate(-1.5deg) scale(1.03);box-shadow:10px 10px 0 var(--ink)}
+  .gallery img{transition:transform .5s ease}
+  .gallery figure:hover img{transform:scale(1.06)}
+  .gallery figure{overflow:hidden}
+  .band.rev{background:#111;color:var(--yellow)}
+  .halftone h2{color:var(--yellow);text-shadow:3px 3px 0 #000}
+  .panel .placeholder{color:#0b3d12}
+  .gallery figure{display:flex;flex-direction:column}
+  .gallery img{flex:1 1 auto;min-height:0}
+  .gallery figcaption{flex:0 0 auto}
+  .wave{background:#07120a}
+  .wave path{stroke:#7ed957}
+  .band.rev .track{animation-name:marqueeRev;animation-duration:24s}
+  @media (prefers-reduced-motion:reduce){.spark,.cursor-glow{display:none}.gallery figure{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  /* Light theme: every section on a plain light background */
+  .hero.halftone,section.halftone,section.dark{background:var(--paper);color:var(--ink)}
+  #roadmap,#faq,#memes,#tokenomics,#community{background:#e6f2df}
+  .halftone h2,.dark h2{color:var(--ink);text-shadow:none}
+  .halftone h2 em,.dark h2 em{color:var(--yellow-d)}
+  .halftone .eyebrow,.dark .eyebrow{color:var(--yellow-d)}
+  .hero.halftone::after{opacity:.5}
+  .hero .tag{color:var(--ink)}
+  .hero h1.title{text-shadow:5px 5px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink)}
+  .stat{border-color:var(--ink);background:var(--white);box-shadow:5px 5px 0 var(--ink)}
+  .stat b{color:var(--yellow-d)}
+  .dark p{color:var(--ink)}
+  .wave{background:var(--paper)}
+  .wave path{stroke:var(--yellow-d)}
+  .photostrip{background:var(--paper)}
+  .photostrip img{border-color:var(--ink)}
+  .gallery .tile{background:var(--white);color:var(--ink);border-color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
+  .gallery .tile h3{color:var(--yellow-d)}
+  .gallery .tile .eyebrow{color:var(--yellow-d)}
+  .halftone .panel .eyebrow{color:var(--ink)}
+  .tv .scan{display:block}
+  .contract.halftone{background:var(--paper)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">$PEPSTACIO</div>
+  <ul>
+    <li><a href="#about"><b>01</b> About</a></li>
+    <li><a href="#buy"><b>02</b> How to Buy</a></li>
+    <li><a href="#roadmap"><b>03</b> Roadmap</a></li>
+    <li><a href="#tv"><b>04</b> Meme TV</a></li>
+    <li><a href="#tokenomics"><b>05</b> Tokenomics</a></li>
+    <li><a href="#faq"><b>06</b> FAQ</a></li>
+  </ul>
+  <a class="btn" href="#buy">Buy now</a>
+</nav>
+
+<header class="hero halftone">
+<div class="sparks" id="sparks" aria-hidden="true"></div>
+  <div class="cursor-glow" id="glow" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div>
+      <h1 class="title">$PEPSTACIO</h1>
+      <p class="tag">The calmest frog on Solana. Sleepy eyes, moon on his belly, and zero panic when the chart moves.</p>
+      <div class="copybox">
+        <code id="ca">CONTRACT ADDRESS: SOON</code>
+        <button class="btn" id="copyBtn" type="button" disabled style="opacity:.5;cursor:not-allowed">Soon</button>
+      </div>
+      <div class="social" aria-label="Social links">
+        <a href="https://x.com/PEPSTACIO_SOL" target="_blank" rel="noopener" aria-label="X">X</a>
+      </div>
+    </div>
+    <div class="coin-float"><div class="coin" id="coin">
+      <img src="img/coin.jpg" alt="$PEPSTACIO mascot: a green frog with heavy-lidded eyes and an orange mouth">
+      <img class="back" src="img/coin.jpg" alt="" aria-hidden="true">
+    </div></div>
+  </div>
+</header>
+
+<div class="band" aria-hidden="true">
+  <div class="track">
+    <span>$PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ </span>
+    <span>$PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ </span>
+  </div>
+</div>
+
+<div class="photostrip" aria-hidden="true"><div class="track"><img src="img/meme-1.jpg" alt="" loading="lazy"><img src="img/meme-2.jpg" alt="" loading="lazy"><img src="img/meme-3.jpg" alt="" loading="lazy"><img src="img/meme-4.jpg" alt="" loading="lazy"><img src="img/meme-5.jpg" alt="" loading="lazy"><img src="img/meme-6.png" alt="" loading="lazy"><img src="img/meme-7.png" alt="" loading="lazy"><img src="img/meme-8.png" alt="" loading="lazy"><img src="img/meme-9.png" alt="" loading="lazy"><img src="img/meme-10.png" alt="" loading="lazy"><img src="img/meme-11.jpg" alt="" loading="lazy"><img src="img/meme-1.jpg" alt="" loading="lazy"><img src="img/meme-2.jpg" alt="" loading="lazy"><img src="img/meme-3.jpg" alt="" loading="lazy"><img src="img/meme-4.jpg" alt="" loading="lazy"><img src="img/meme-5.jpg" alt="" loading="lazy"><img src="img/meme-6.png" alt="" loading="lazy"><img src="img/meme-7.png" alt="" loading="lazy"><img src="img/meme-8.png" alt="" loading="lazy"><img src="img/meme-9.png" alt="" loading="lazy"><img src="img/meme-10.png" alt="" loading="lazy"><img src="img/meme-11.jpg" alt="" loading="lazy"></div></div>
+<svg class="wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 C240,64 480,0 720,32 C960,64 1200,0 1440,32" fill="none" stroke="#111" stroke-width="6"/></svg>
+<section id="about" class="halftone">
+  <div class="wrap">
+    <div class="eyebrow">01 / The frog file</div><h2>About <em>$PEPSTACIO</em></h2>
+    <div class="panel about-grid">
+      <div>
+      <h3 class="lede">Meet the calmest frog on Solana</h3>
+      <p>$PEPSTACIO is a sleepy-eyed frog with a crescent moon on his belly and a very relaxed view of the market. While everyone else panics over the chart, he folds his hands and waits.</p>
+      <p>It is a memecoin launching on pump.fun. There is no big promise and no secret plan, just a mascot, a growing meme wall and holders who make the art, post the jokes and decide what happens next.</p>
+      <ul class="traits">
+        <li><b>Calm by default</b><span>Pumps, dips and sideways days all get the same unbothered stare.</span></li>
+        <li><b>Made by holders</b><span>Every meme on this page started as someone's idea. Yours can be next.</span></li>
+        <li><b>Launching on pump.fun</b><span>Anyone can buy once the contract address is posted here.</span></li>
+      </ul>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px">
+        <a class="btn" href="#buy">Buy now</a>
+        <a class="btn ghost" href="https://x.com/PEPSTACIO_SOL" target="_blank" rel="noopener">Follow on X</a>
+      </div>
+      </div>
+      <aside class="idcard" aria-label="Frog ID card">
+        <div class="idhead"><span>FROG ID CARD</span><span>No. 001</span></div>
+        <img src="img/coin.jpg" alt="$PEPSTACIO frog portrait">
+        <dl class="idstats">
+          <div><dt>Ticker</dt><dd>$PEPSTACIO</dd></div>
+          <div><dt>Chain</dt><dd>Solana</dd></div>
+          <div><dt>Launch</dt><dd>pump.fun</dd></div>
+          <div><dt>Mood</dt><dd>Chill</dd></div>
+        </dl>
+        <div class="idstatus">STATUS: LAUNCHING SOON</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="buy">
+  <div class="wrap">
+    <div class="eyebrow">02 / Field guide</div><h2>How to <em>buy</em></h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><small>Setup</small><h3>Get a wallet</h3><p>Install Phantom or Solflare and create a wallet.</p><div class="rule"></div></div>
+      <div class="step"><div class="n">2</div><small>Verify</small><h3>Copy the address</h3><p>Use the Copy button above and double-check the contract address against our official links.</p><div class="rule"></div></div>
+      <div class="step"><div class="n">3</div><small>Buy</small><h3>Buy on pump.fun</h3><p>Open pump.fun, connect your Phantom or Solflare wallet, paste the contract address into the search bar, enter how much SOL you want to spend, and confirm.</p><div class="rule"></div></div>
+    </div>
+    <a class="bigcta" href="https://pump.fun" rel="noopener">Buy $PEPSTACIO on pump.fun &rarr;</a>
+    <p class="note" style="text-align:left;max-width:900px">Paste the contract address once the token is live.</p>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="eyebrow">03 / The plan</div><h2>The <em>roadmap</em></h2>
+    <div class="steps road">
+      <div class="step"><div class="n">1</div><small>Phase 01</small><h3>Launch</h3><ul><li>Token launch on pump.fun</li><li>Official X page goes live</li></ul><div class="rule"></div></div>
+      <div class="step"><div class="n">2</div><small>Phase 02</small><h3>Growth</h3><ul><li>Meme contests and social posts</li><li>Holder shout-outs on X</li></ul><div class="rule"></div></div>
+      <div class="step"><div class="n">3</div><small>Phase 03</small><h3>Listings</h3><ul><li>Listings on price trackers</li><li>Partnerships with other meme projects</li></ul><div class="rule"></div></div>
+      <div class="step"><div class="n">4</div><small>Phase 04</small><h3>Events</h3><ul><li>Spaces and events on X</li><li>Keep growing the frog universe</li></ul><div class="rule"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="memes" class="halftone">
+  <div class="wrap">
+    <div class="eyebrow">Gallery / Fresh memes</div><h2>Meme <em>gallery</em></h2>
+    <div class="gallery">
+      <figure><img src="img/meme-1.jpg" alt="$PEPSTACIO frog looking out of a round porthole window"><figcaption>Checking the chart again</figcaption></figure>
+      <figure><img src="img/meme-2.jpg" alt="$PEPSTACIO frog flying with a pink and green parachute"><figcaption>Gravity is just a dip</figcaption></figure>
+      <figure><img src="img/meme-3.jpg" alt="Two $PEPSTACIO frogs at sunset, one reaching toward the other"><figcaption>See you at the top</figcaption></figure>
+      <figure><img src="img/meme-4.jpg" alt="$PEPSTACIO frog relaxing on a blue couch with a bowl of popcorn"><figcaption>Just watching it pump</figcaption></figure>
+      <figure class="wide"><img src="img/meme-5.jpg" alt="$PEPSTACIO frog cutting a stack of dollar bills with red scissors"><figcaption>Cutting the paper hands</figcaption></figure>
+      <figure class="wide"><img src="img/meme-6.png" alt="$PEPSTACIO frog on a hill pointing at a rainbow of cartoon meme characters" style="aspect-ratio:16/10"><figcaption>Meet the whole meme family</figcaption></figure>
+      <figure><img src="img/meme-7.png" alt="$PEPSTACIO frog riding a growling brown bear through a forest"><figcaption>Riding the bear market</figcaption></figure>
+      <figure class="half"><img src="img/meme-8.png" alt="Two $PEPSTACIO frogs tumbling through the sky"><figcaption>Holding on through the dip</figcaption></figure>
+      <figure class="half"><img src="img/meme-9.png" alt="Five $PEPSTACIO frogs in a board meeting shouting price targets"><figcaption>Board meeting: how high?</figcaption></figure>
+      <figure><img src="img/meme-10.png" alt="$PEPSTACIO frog with hands clasped and a crescent moon on its belly"><figcaption>Calm before the pump</figcaption></figure>
+      <figure><img src="img/meme-11.jpg" alt="A big-eyed meme frog holding a magnifying glass up to the $PEPSTACIO frog"><figcaption>Zooming in on $PEPSTACIO</figcaption></figure>
+      <div class="tile"><div class="eyebrow">Your turn</div><h3>Got a frog meme?</h3><p>Post it on X and tag $PEPSTACIO. The best ones end up on this wall.</p><a class="btn" href="https://x.com/PEPSTACIO_SOL" target="_blank" rel="noopener">Follow on X</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="tv">
+  <div class="wrap">
+    <div class="eyebrow">04 / Now broadcasting</div><h2>Meme <em>TV</em></h2>
+    <div class="tv">
+      <div class="screen">
+        <img id="tvImg" src="img/meme-1.jpg" alt="">
+        <div class="scan" aria-hidden="true"></div>
+        <div class="chan" id="tvChan">CH 01</div>
+        <div class="tvcap" id="tvCap"></div>
+      </div>
+      <div class="tvbar">
+        <button class="btn" id="tvPrev" type="button">&#9664; Prev</button>
+        <span>Channel surfing</span>
+        <button class="btn" id="tvNext" type="button">Next &#9654;</button>
+      </div>
+    </div>
+    <h3 class="subhead">Today's chart mood</h3>
+    <div class="moods">
+      <div class="mood"><img src="img/meme-3.jpg" alt="Two frogs at sunset"><div><b>Pump mode</b><span class="tagpill">Sunny</span><p>Green candles ahead. The frogs are smug.</p></div></div>
+      <div class="mood"><img src="img/meme-2.jpg" alt="Frog with a parachute"><div><b>Dip mode</b><span class="tagpill">Drizzle</span><p>Parachutes out. Hold on tight.</p></div></div>
+      <div class="mood"><img src="img/meme-4.jpg" alt="Frog on a couch with popcorn"><div><b>Sideways mode</b><span class="tagpill">Foggy</span><p>Nothing happening. Popcorn time.</p></div></div>
+    </div>
+    <p class="note">Just a joke. These are not real market readings.</p>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 C240,0 480,64 720,32 C960,0 1200,64 1440,32" fill="none" stroke="#111" stroke-width="6"/></svg>
+<section id="tokenomics" class="dark">
+  <div class="wrap">
+    <div class="eyebrow">05 / The numbers</div><h2>Token<em>omics</em></h2>
+    <div class="stats">
+      <div class="stat"><b>1B</b><span>Total supply</span></div>
+      <div class="stat"><b>BURNED</b><span>Liquidity at graduation</span></div>
+      <div class="stat"><b>0%</b><span>Buy / sell tax</span></div>
+    </div>
+    <p style="margin-top:18px;opacity:.8">Check these against the pump.fun token page after launch.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow">06 / Questions</div><h2>Frog <em>FAQ</em></h2>
+    <details><summary>What is $PEPSTACIO?</summary><p>A meme project built around a sleepy-eyed frog mascot. It is made for fun and comes with no promises.</p></details>
+    <details><summary>How do I buy it?</summary><p>Install Phantom or Solflare, add some SOL, then open pump.fun and search for the contract address once it is posted on this page.</p></details>
+    <details><summary>When does it launch?</summary><p>On pump.fun. The contract address will appear here and on our X account as soon as it is live.</p></details>
+    <details><summary>Is there a tax?</summary><p>Tokens launched on pump.fun normally have no built-in buy or sell tax, but always check the token page yourself after launch.</p></details>
+    <details><summary>Is this financial advice?</summary><p>No. It is a memecoin for entertainment and the price can drop to zero, so only use money you can afford to lose.</p></details>
+    <details><summary>Someone is offering me a giveaway. Is it real?</summary><p>Treat it as a scam. We will never ask for your seed phrase or send you a private link to claim anything.</p></details>
+  </div>
+</section>
+
+<section id="community" class="halftone">
+  <div class="wrap">
+    <div class="eyebrow">X / Stay close</div><h2>Follow on <em>X</em></h2>
+    <div class="panel">
+      <p>Official links only. Anyone asking for your seed phrase or offering a giveaway is a scammer.</p>
+      <div class="socials-out"><a href="https://x.com/PEPSTACIO_SOL" target="_blank" rel="noopener">Follow on X</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="band rev" aria-hidden="true">
+  <div class="track">
+    <span>$PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ </span>
+    <span>$PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ $PEPSTACIO ◆ </span>
+  </div>
+</div>
+
+<section id="contract" class="contract">
+  <div class="wrap">
+    <div class="eyebrow">Contract / Verify first</div><h2>Contract <em>address</em></h2>
+    <div class="copybox" style="margin:0 auto;box-shadow:5px 5px 0 var(--yellow-d)">
+      <code>COMING SOON</code>
+      <button class="btn" type="button" disabled style="opacity:.5">Copy</button>
+    </div>
+    <p class="note">Only trust the address shown here and on our official X account.</p>
+  </div>
+</section>
+
+<a class="floatbuy" id="floatBuy" href="#buy">Buy $PEPSTACIO</a>
+
+<footer>
+  <div class="brand">$PEPSTACIO</div>
+  <p>$PEPSTACIO is a memecoin for entertainment purposes. It has no intrinsic value or guaranteed return, and crypto prices can drop to zero. Only buy what you can afford to lose and do your own research.</p>
+</footer>
+
+<script>
+  document.getElementById('copyBtn').addEventListener('click', async function(){
+    const text = document.getElementById('ca').textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+      this.textContent = 'Copied!';
+    } catch (e) {
+      this.textContent = 'Select & copy';
+    }
+    setTimeout(() => this.textContent = 'Copy', 1600);
+  });
+
+  // Fade sections in as they scroll into view.
+  const io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('section .wrap').forEach(function(el){
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+
+  // Rising green sparks in the hero.
+  const sparks = document.getElementById('sparks');
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('span');
+    s.className = 'spark';
+    const size = 6 + Math.random() * 14;
+    s.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + size + 'px;height:' + size + 'px;animation-duration:' + (7 + Math.random() * 9) + 's;animation-delay:-' + (Math.random() * 12) + 's';
+    sparks.appendChild(s);
+  }
+
+  // Soft glow that follows the cursor in the hero.
+  const hero = document.querySelector('.hero');
+  const glow = document.getElementById('glow');
+  hero.addEventListener('pointermove', function(e){
+    const r = hero.getBoundingClientRect();
+    glow.style.left = (e.clientX - r.left) + 'px';
+    glow.style.top = (e.clientY - r.top) + 'px';
+  });
+
+  // Meme cards pop in one after another as they scroll into view.
+  const gio = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        setTimeout(function(){ en.target.style.transitionDelay = '0ms'; }, 1000);
+        gio.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.gallery figure').forEach(function(f, i){
+    f.style.transitionDelay = ((i % 3) * 120) + 'ms';
+    gio.observe(f);
+  });
+
+  // Meme TV: flips through the gallery memes like channels.
+  (function(){
+    const figs = Array.prototype.slice.call(document.querySelectorAll('.gallery figure'));
+    const slides = figs.map(function(f){
+      const im = f.querySelector('img'); const c = f.querySelector('figcaption');
+      return { src: im.getAttribute('src'), alt: im.getAttribute('alt') || '', cap: c ? c.textContent : '' };
+    });
+    const img = document.getElementById('tvImg');
+    const cap = document.getElementById('tvCap');
+    const chan = document.getElementById('tvChan');
+    if (!img || !slides.length) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let i = 0, timer = null;
+    function show(n){
+      i = (n + slides.length) % slides.length;
+      img.classList.remove('flick'); void img.offsetWidth;
+      img.src = slides[i].src; img.alt = slides[i].alt;
+      cap.textContent = slides[i].cap;
+      chan.textContent = 'CH ' + String(i + 1).padStart(2, '0');
+      img.classList.add('flick');
+    }
+    function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+    function start(){ stop(); if (!reduce) timer = setInterval(function(){ show(i + 1); }, 3800); }
+    document.getElementById('tvPrev').addEventListener('click', function(){ show(i - 1); start(); });
+    document.getElementById('tvNext').addEventListener('click', function(){ show(i + 1); start(); });
+    show(0); start();
+  })();
+
+  // Move the cursor across the coin to spin it a full 360 degrees.
+  const coin = document.getElementById('coin');
+  // Build the coin's edge: layers stacked behind the face give it depth.
+  for (let i = 14; i >= 1; i--) {
+    const layer = document.createElement('div');
+    layer.className = 'layer';
+    layer.style.transform = 'translateZ(-' + (i * 1.2) + 'px)';
+    coin.insertBefore(layer, coin.firstChild);
+  }
+  coin.addEventListener('pointermove', function(e){
+    const r = this.getBoundingClientRect();
+    const t = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+    this.style.transform = 'perspective(800px) rotate(-4deg) rotateY(' + (t * 360) + 'deg)';
+  });
+  coin.addEventListener('pointerleave', function(){
+    this.style.transform = 'perspective(800px) rotate(-4deg) rotateY(0deg)';
+  });
+  (function(){
+    var list = document.querySelectorAll('.steps');
+    if (!('IntersectionObserver' in window)) { list.forEach(function(st){ st.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.2});
+    list.forEach(function(st){ io.observe(st); });
+  })();
+  (function(){
+    var fb = document.getElementById('floatBuy'), hero = document.querySelector('.hero'), buy = document.getElementById('buy');
+    if (!fb) return;
+    function upd(){
+      var y = window.scrollY, h = hero ? hero.offsetHeight : 500;
+      var b = buy ? buy.getBoundingClientRect() : null;
+      var inBuy = b && b.top < window.innerHeight * .6 && b.bottom > 0;
+      fb.classList.toggle('show', y > h && !inBuy);
+    }
+    window.addEventListener('scroll', upd, {passive:true}); upd();
+  })();
+</script>
+</body>
+</html>
